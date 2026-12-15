@@ -49,6 +49,7 @@ GRAMS = [1.2, 1.8, 2.4, 2.0, 1.6, 4.0, 3.0, 1.5, 2.5, 80.0]
 def main():
     assert 1 <= len(ENTRY) <= 800, "entry must fit the 800-character cap"
     assert abs(sum(GRAMS) - 100.0) < 1e-9, "grams must sum to 100.0g"
+    assert ENTRY.endswith("appears."), "safety close stays last"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
